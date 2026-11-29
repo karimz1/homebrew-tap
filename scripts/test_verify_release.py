@@ -22,8 +22,13 @@ class VerifyTests(unittest.TestCase):
                 (root / name).write_bytes(data)
                 entries.append(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
             (root / "checksums.txt").write_text("".join(entries))
-            tap_root = Path(__file__).resolve().parents[1]
-            script = Path(__file__).with_name("verify_release.py")
+            # Keep the downgrade check independent of the published tap versions.
+            tap_root = root / "tap"
+            formulas = tap_root / "Formula"
+            formulas.mkdir(parents=True)
+            (formulas / "oflh-cli.rb").write_text('  version "0.1.0"\n')
+            (formulas / "oflh-cli-rc.rb").write_text('  version "0.2.0-rc.0"\n')
+            script = Path(__file__).resolve().with_name("verify_release.py")
             stable_result = subprocess.run(
                 [sys.executable, str(script), str(root), "v0.1.1"],
                 cwd=tap_root,
