@@ -74,8 +74,12 @@ class VerifyTests(unittest.TestCase):
             root = Path(directory)
             names = [binary_name(system, arch, modern=True) for system, arch in TARGETS]
             for system, arch in TARGETS:
-                extensions = {"linux": ["deb", "rpm"], "darwin": ["dmg"], "windows": ["exe"]}[system]
-                names.extend(f"oflh-desktop.{system}.{arch}.{ext}" for ext in extensions)
+                suffixes = {
+                    "linux": [".deb", ".rpm", ".tar.gz"],
+                    "darwin": [".dmg", ".app.tar.gz", ".app.tar.gz.sig"],
+                    "windows": ["-installer.exe", "-installer.exe.sig", "-portable.zip"],
+                }[system]
+                names.extend(f"oflh-desktop.{system}.{arch}{suffix}" for suffix in suffixes)
             entries = []
             for name in names:
                 data = name.encode()
@@ -102,6 +106,11 @@ class VerifyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
                 verify(root, "v1.2.3", "")
             package.write_bytes(package.name.encode())
-            (root / "checksums.txt").write_text("".join(entries[:-1]))
+            (root / "checksums.txt").write_text(
+                "".join(
+                    line for line in entries
+                    if not line.endswith("  oflh-desktop.windows.arm64-installer.exe\n")
+                )
+            )
             with self.assertRaisesRegex(ValueError, "complete"):
                 verify(root, "v1.2.3", "")

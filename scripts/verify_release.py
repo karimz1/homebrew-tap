@@ -53,9 +53,21 @@ def verify(root, tag, current):
     modern = "oflh-cli.linux.amd64" in sums
     expected = {binary_name(system, arch, modern=modern) for system, arch in TARGETS}
     if modern:
-        for system, arch in TARGETS:
-            extensions = {"linux": ["deb", "rpm"], "darwin": ["dmg"], "windows": ["exe"]}[system]
-            expected.update(f"oflh-desktop.{system}.{arch}.{ext}" for ext in extensions)
+        for arch in ("amd64", "arm64"):
+            darwin = f"oflh-desktop.darwin.{arch}"
+            linux = f"oflh-desktop.linux.{arch}"
+            windows = f"oflh-desktop.windows.{arch}"
+            installer = f"{windows}-installer.exe"
+            expected.update({f"{darwin}.dmg", f"{linux}.deb", f"{linux}.rpm"})
+            expected.add(installer if installer in sums else f"{windows}.exe")
+            optional = {
+                f"{darwin}.app.tar.gz",
+                f"{darwin}.app.tar.gz.sig",
+                f"{linux}.tar.gz",
+                f"{installer}.sig",
+                f"{windows}-portable.zip",
+            }
+            expected.update(optional.intersection(sums))
     if set(sums) != expected:
         raise ValueError("Expected a complete CLI release or combined CLI/Desktop release")
     for name, expected_digest in sums.items():
