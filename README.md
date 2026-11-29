@@ -51,3 +51,13 @@ Windows and Linux Desktop users can download the EXE, DEB, or RPM installer from
 the [OFLH release page](https://github.com/karimz1/open-file-lock-handle/releases).
 Homebrew Cask is available on macOS. Release events update the matching stable
 or RC entry. Scheduled updates continue to follow stable releases only.
+
+## Dupster (`dupster`)
+
+Find and review duplicate files in an interactive terminal UI. The formula installs the GitHub release binary for your platform with Python bundled.
+
+```sh
+brew install karimz1/tap/dupster-cli
+```
+
+[Source, documentation, and migration from the previous tap](https://github.com/karimz1/dupster#install).
