@@ -1,28 +1,28 @@
 class DupsterCli < Formula
   desc "Duplicate file finder with an interactive terminal UI"
   homepage "https://github.com/karimz1/dupster"
-  version "0.1.0"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/karimz1/dupster/releases/download/v0.1.0/dupster-darwin-arm64"
-      sha256 "2260036a3455504a8935a473b360ddba1efdb091f1525e46434e497dd53e47da"
+      url "https://github.com/karimz1/dupster/releases/download/v0.2.0/dupster-darwin-arm64"
+      sha256 "0cd623b5a21fac578bbebde806a89ef0827038303d4d346005123684f4d8c762"
     end
     on_intel do
-      url "https://github.com/karimz1/dupster/releases/download/v0.1.0/dupster-darwin-amd64"
-      sha256 "31fe0ad8a4d8a8ed8da659c88ccf94bebb7093d9ef213cdfad481188c31fe704"
+      url "https://github.com/karimz1/dupster/releases/download/v0.2.0/dupster-darwin-amd64"
+      sha256 "8521fb3b395b3ac3b325b3cb6e263c3f9621f6e396205d99d5d10e117256afa1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/karimz1/dupster/releases/download/v0.1.0/dupster-linux-arm64"
-      sha256 "0f6c83649600a61780986cc3cd115df33543446b370600b9e24df3e0adb9a38d"
+      url "https://github.com/karimz1/dupster/releases/download/v0.2.0/dupster-linux-arm64"
+      sha256 "f6f26b3d71a3295113238012260da25db5879b1a0f3b78db34f68547ffa6050b"
     end
     on_intel do
-      url "https://github.com/karimz1/dupster/releases/download/v0.1.0/dupster-linux-amd64"
-      sha256 "cc11b4936f6f24a41728f8b3ee4281d244566f397443fdcf09f89de5c40cbcc7"
+      url "https://github.com/karimz1/dupster/releases/download/v0.2.0/dupster-linux-amd64"
+      sha256 "2fb039dd770c8fc811baa8983c2265d45f1b9730877310055c93f4db400e937f"
     end
   end
 
